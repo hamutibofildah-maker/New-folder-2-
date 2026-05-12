@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Me</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html" class="btn">Home</a>
+    <a href="about.html" class="btn">About</a>
+    <a href="contact.html" class="btn">Contact</a>
+</nav>
+
+<h1>Contact Me</h1>
+
+<h2>My Contact Information</h2>
+
+<p><strong>Name:</strong> Fildah Hamutibo</p>
+
+<p><strong>Email:</strong> hamutibofildah@gmail.com</p>
+
+<p><strong>Phone:</strong> +260 XXX XXX XXX</p>
+
+<p><strong>Message:</strong> I enjoy the program I'm doing.</p>
+
+<form id="contactForm">
+
+    <input type="text" id="name" placeholder="Your Name" required>
+
+    <input type="email" id="email" placeholder="Your Email" required>
+
+    <textarea id="message" placeholder="Your Message"></textarea>
+
+    <button type="submit">Send</button>
+
+</form>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+getDatabase,
+ref,
+push
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+
+  apiKey: "YOUR_API_KEY",
+
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+
+  databaseURL: "YOUR_DATABASE_URL",
+
+  projectId: "YOUR_PROJECT_ID",
+
+  storageBucket: "YOUR_PROJECT.appspot.com",
+
+  messagingSenderId: "XXXX",
+
+  appId: "XXXX"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const database = getDatabase(app);
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+
+    const email = document.getElementById("email").value;
+
+    const message = document.getElementById("message").value;
+
+    push(ref(database, "messages"), {
+
+        name: name,
+
+        email: email,
+
+        message: message
+
+    });
+
+    alert("Message Sent!");
+
+    document.getElementById("contactForm").reset();
+
+});
+
+</script>
+
+</body>
+</html>

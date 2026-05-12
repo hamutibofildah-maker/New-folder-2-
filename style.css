@@ -1,0 +1,53 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    /* BACKGROUND IMAGE */
+    background-image: url("background.png");  /*logo.png*/
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* NAVIGATION BAR */
+nav {
+    background-color: #003366;
+    padding: 15px;
+    text-align: right;
+}
+
+/* BUTTONS */
+.btn {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    margin: 5px;
+    background: #00aaff;
+    border-radius: 5px;
+}
+
+.btn:hover {
+    background: #0077cc;
+}
+
+/* LOGO (NOT inside images folder) */
+.logo {
+    width: 90px;
+    height: auto;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+/* CENTER CONTENT */
+.hero {
+    text-align: center;
+    margin-top: 100px;
+}
+
+/* PROFILE IMAGE */
+.profile {
+    width: 180px;
+    border-radius: 50%;
+    margin-top: 20px;
+}
